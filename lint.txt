@@ -1,0 +1,51 @@
+
+> horizon-app@0.0.0 lint
+> eslint .
+
+
+C:\Users\intel\3D Objects\New folder\horizon-app\src\components\ui\button.tsx
+  58:18  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\intel\3D Objects\New folder\horizon-app\src\components\ui\horizon-hero-section.tsx
+    1:1   error  Do not use "@ts-nocheck" because it alters compilation errors                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/ban-ts-comment
+   33:9   error  'cameraVelocity' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+   35:10  error  'scrollProgress' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+   99:7   error  Error: Cannot access variable before it is declared
+
+`getLocation` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Users\intel\3D Objects\New folder\horizon-app\src\components\ui\horizon-hero-section.tsx:99:7
+   97 |       createMountains();
+   98 |       createAtmosphere();
+>  99 |       getLocation();
+      |       ^^^^^^^^^^^ `getLocation` accessed before it is declared
+  100 |
+  101 |       // Start animation
+  102 |       animate();
+
+C:\Users\intel\3D Objects\New folder\horizon-app\src\components\ui\horizon-hero-section.tsx:437:3
+  435 |   }, []);
+  436 |
+> 437 |   const getLocation = () => {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 438 |     const { current: refs } = threeRefs;
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 439 |     const locations = [];
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 440 |     refs.mountains.forEach( (mountain, i) => {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 441 |       locations[i] = mountain.position.z
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 442 |     })
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 443 |     refs.locations = locations
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 444 |   }
+      | ^^^^ `getLocation` is declared here
+  445 |
+  446 |   // GSAP Animations - Run after component is ready
+  447 |   useEffect(() => {  react-hooks/immutability
+  347:38  error  'i' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-unused-vars
+
+✖ 6 problems (6 errors, 0 warnings)
+
